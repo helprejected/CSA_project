@@ -351,9 +351,9 @@ public class Computer {
 
             while (reader.hasNextLine()) {
                 if (text.length() > 0) {
-                    text = text + "\n";
+                    text += "\n";
                 }
-                text = text + reader.nextLine();
+                text += reader.nextLine();
             }
 
             reader.close();
@@ -600,7 +600,7 @@ public class Computer {
     //a name is usable when it is in the list of supported file types
     //this is essential to determine if a file type is valid
     public static boolean isValidName(String fullName) {
-        return !extensionOf(fullName).isEmpty();
+        return extensionOf(fullName).isEmpty() == false;
     }
 
     public boolean isWritableType(String fileType) {
